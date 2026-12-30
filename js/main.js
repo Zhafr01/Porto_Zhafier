@@ -480,6 +480,31 @@
     });
   }
 
+  function gearPath(cx, cy, teeth, rOuter, rRoot) {
+    var pts = [];
+    var step = (Math.PI * 2) / teeth;
+    for (var i = 0; i < teeth; i++) {
+      var a = i * step;
+      var a0 = a - step * 0.5 + step * 0.06;
+      var a1 = a - step * 0.22;
+      var a2 = a + step * 0.22;
+      var a3 = a + step * 0.5 - step * 0.06;
+      pts.push([a0, rRoot], [a1, rOuter], [a2, rOuter], [a3, rRoot]);
+    }
+    return pts.map(function (p, i) {
+      return (i ? "L" : "M") +
+        (cx + p[1] * Math.cos(p[0])).toFixed(2) + " " +
+        (cy + p[1] * Math.sin(p[0])).toFixed(2);
+    }).join(" ") + " Z";
+  }
+
+  function renderGears() {
+    var d = gearPath(100, 100, 12, 95, 78);
+    $$(".gear-teeth").forEach(function (p) {
+      p.setAttribute("d", d);
+    });
+  }
+
   /* =========================================================
      4. THE BELT MACHINE (STADIUM LOOP + GEARS + RUNNER)
      ========================================================= */
@@ -896,6 +921,7 @@
   renderWorkTapes();
   renderSkills();
   renderJourney();
+  renderGears();
   setupQuickFind();
   setupBelt();
   setupRigAndScroll();

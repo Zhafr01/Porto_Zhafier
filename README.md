@@ -19,10 +19,10 @@ python3 -m http.server 8080
 
 Then open [http://localhost:8080](http://localhost:8080) in your browser.
 
-To refresh project cover screenshots from the live deployments (requires `google-chrome` and ImageMagick `convert`):
+To refresh project cover screenshots from the live deployments (uses Puppeteer with Chrome and ImageMagick `magick`):
 
 ```bash
-./tools/shoot.sh
+node tools/shoot.mjs
 ```
 
 ## Deploy
