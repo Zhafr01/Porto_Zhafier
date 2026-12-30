@@ -208,9 +208,6 @@
       if (p.liveUrl) {
         actions.push('<a class="btn btn-primary btn-sm" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener">Live Site &nearr;</a>');
       }
-      if (p.repoUrl) {
-        actions.push('<a class="btn btn-secondary btn-sm" href="' + esc(p.repoUrl) + '" target="_blank" rel="noopener">GitHub Repo &nearr;</a>');
-      }
 
       return (
         '<li id="tape-' + esc(p.id) + '" class="tape' + (reducedMotion ? "" : " pre") + '" data-id="' + esc(p.id) + '" data-cat="' + esc(p.cat) + '">' +
@@ -235,7 +232,7 @@
                   '<ul class="tape-bullets">' +
                     p.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") +
                   '</ul>' +
-                  '<div class="tape-actions">' + actions.join("") + '</div>' +
+                  (actions.length ? '<div class="tape-actions">' + actions.join("") + '</div>' : "") +
                 '</div>' +
                 (hasMedia
                   ? '<div class="tape-preview"><img src="' + esc(p.cover) + '" alt="' + esc(p.title) + ' preview" loading="lazy" /></div>'
@@ -375,9 +372,6 @@
         var buttons = [];
         if (p.liveUrl) {
           buttons.push('<a class="btn btn-primary btn-sm" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener">Live &nearr;</a>');
-        }
-        if (p.repoUrl) {
-          buttons.push('<a class="btn btn-secondary btn-sm" href="' + esc(p.repoUrl) + '" target="_blank" rel="noopener">Code &nearr;</a>');
         }
         buttons.push('<button type="button" class="btn btn-outline btn-sm" data-jump-id="' + esc(p.id) + '">Details &darr;</button>');
 
