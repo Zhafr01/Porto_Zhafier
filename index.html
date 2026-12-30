@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Muhammad Zhafier — Full-Stack Web Developer</title>
+  <meta name="description" content="Developer CV and interactive portfolio of Muhammad Zhafier Ardine Yudhistira — Full-Stack Web Developer (Laravel, React, TypeScript), UI/UX, and Informatics Engineering Education undergraduate at Universitas Negeri Malang." />
+  <meta property="og:title" content="Muhammad Zhafier — Full-Stack Web Developer" />
+  <meta property="og:description" content="Full-Stack Web Developer (Laravel + React/TypeScript), UI/UX, Python imaging & security, and C++/OpenGL graphics." />
+  <meta property="og:image" content="./assets/covers/photobooth.jpg" />
+  <meta name="theme-color" content="#F2EBDD" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#start">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#start" aria-label="Muhammad Zhafier home">
+        <span class="monogram" aria-hidden="true">ZH</span>
+        <span class="brand-text">
+          <strong>Muhammad Zhafier</strong>
+          <small>@Zhafr01</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm" href="./assets/CV_Muhammad_Zhafier.pdf" download>
+        Download CV
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section id="start" class="section hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            Malang, Indonesia &middot; Open to Internships &amp; Freelance
+          </div>
+          <h1>I build web products end to end.</h1>
+          <p class="hero-name">
+            <strong>Muhammad Zhafier Ardine Yudhistira</strong> &mdash;
+            Full-Stack Web Developer &middot; UI/UX &middot; Informatics Engineering Education @ UM
+          </p>
+          <p class="hero-blurb">
+            Undergraduate at Universitas Negeri Malang (GPA 3.85/4.00) and two-time IDEA-Fest Silver Medalist.
+            I ship full-stack products with <strong>Laravel + React/TypeScript</strong>, build
+            <strong>Python</strong> image-processing &amp; security tools, and explore <strong>C++/OpenGL</strong> graphics.
+          </p>
+
+          <!-- Terminal quick-find -->
+          <form id="qf-form" class="qf-form" role="search" aria-label="Quick-find a project">
+            <label for="qf-input" class="qf-label">Quick-find a project</label>
+            <div class="qf-bar">
+              <span class="qf-prompt" aria-hidden="true">&gt; open</span>
+              <input
+                id="qf-input"
+                type="text"
+                placeholder="type a project, like SKORGE"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="go"
+              />
+              <button type="submit" class="qf-go" aria-label="Open project">Enter &crarr;</button>
+            </div>
+          </form>
+
+          <div id="qf-tray" class="qf-tray" aria-live="polite"></div>
+          <ul id="qf-sug" class="qf-sug" aria-label="Matching projects"></ul>
+
+          <p class="hero-hint">
+            Not sure what to open? <a href="#machine">Watch the machine &darr;</a>
+          </p>
+        </div>
+
+        <!-- Hanging lanyard ID badge -->
+        <div class="hero-badge-col">
+          <div class="lanyard-anchor" aria-hidden="true">
+            <span class="lanyard-pin"></span>
+          </div>
+          <div id="lanyard-badge" class="lanyard-badge">
+            <div class="lanyard-strap" aria-hidden="true">
+              <span>UM &middot; INFORMATICS</span>
+            </div>
+            <div class="lanyard-clip" aria-hidden="true"></div>
+            <figure class="id-card">
+              <div class="id-card-top">
+                <span class="id-pill">DEV PASS</span>
+                <span class="id-code">UM &rsquo;24</span>
+              </div>
+              <div class="id-photo-frame">
+                <img
+                  src="./assets/photo.jpg"
+                  alt="Portrait of Muhammad Zhafier Ardine Yudhistira"
+                  width="320"
+                  height="400"
+                />
+              </div>
+              <figcaption class="id-meta">
+                <strong>M. Zhafier A.Y.</strong>
+                <span>Full-Stack &amp; UI/UX</span>
+                <div class="id-footer">
+                  <span class="mono">@Zhafr01</span>
+                  <span class="id-gpa">GPA 3.85</span>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Stats Strip (dark) -->
+    <section id="stats" class="section dark stats-section" aria-label="Key highlights">
+      <div class="wrap">
+        <div id="stats-grid" class="stats-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. The Machine (rotating belt of pegged project covers) -->
+    <section id="machine" class="section machine-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono">// SCROLL-DRIVEN CONVEYOR</span>
+            <h2>Projects on the line</h2>
+          </div>
+          <p class="section-sub">
+            Keep scrolling to spin the gears. Every project pegged to the loop links straight to its live site or archive sheet.
+          </p>
+        </div>
+      </div>
+
+      <div class="belt-shell">
+        <div class="wrap">
+          <div id="belt" class="belt" aria-label="Scrolling showcase of project covers">
+            <!-- Cable loop SVG dynamically sized by main.js -->
+            <svg id="belt-svg" class="belt-svg" aria-hidden="true" focusable="false">
+              <path id="belt-loop-path" class="belt-cable-base" fill="none" />
+              <path id="belt-sheen-path" class="belt-cable-sheen" fill="none" />
+            </svg>
+
+            <!-- Left Gear + mini hamster-wheel runner -->
+            <div class="gear gear-left" aria-hidden="true">
+              <svg id="gear-left" class="gear-wheel" viewBox="0 0 200 200" focusable="false">
+                <g fill="#FBF7EE" stroke="#14161C" stroke-width="5" stroke-linejoin="round">
+                  <!-- 12 chunky teeth -->
+                  <path d="M90 6 h20 l4 18 a76 76 0 0 1 18 5 l12 -14 l17 10 l-5 18 a76 76 0 0 1 13 13 l18 -5 l10 17 l-14 12 a76 76 0 0 1 5 18 l18 4 v20 l-18 4 a76 76 0 0 1 -5 18 l14 12 l-10 17 l-18 -5 a76 76 0 0 1 -13 13 l5 18 l-17 10 l-12 -14 a76 76 0 0 1 -18 5 l-4 18 h-20 l-4 -18 a76 76 0 0 1 -18 -5 l-12 14 l-17 -10 l5 -18 a76 76 0 0 1 -13 -13 l-18 5 l-10 -17 l14 -12 a76 76 0 0 1 -5 -18 l-18 -4 v-20 l18 -4 a76 76 0 0 1 5 -18 l-14 -12 l10 -17 l18 5 a76 76 0 0 1 13 -13 l-5 -18 l17 -10 l12 14 a76 76 0 0 1 18 -5 z" />
+                  <circle cx="100" cy="100" r="62" fill="#F2EBDD" />
+                  <line x1="100" y1="38" x2="100" y2="162" stroke-width="5" />
+                  <line x1="38" y1="100" x2="162" y2="100" stroke-width="5" />
+                  <circle cx="100" cy="100" r="18" fill="#2F5BFF" />
+                  <circle cx="100" cy="100" r="7" fill="#FBF7EE" />
+                </g>
+              </svg>
+
+              <!-- Mini dev runner inside left gear -->
+              <div id="gear-runner" class="gear-runner">
+                <svg viewBox="0 0 64 72" width="54" height="60" focusable="false">
+                  <!-- Legs -->
+                  <g class="mini-leg-l">
+                    <path d="M27 48 L22 64 L16 64" stroke="#14161C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </g>
+                  <g class="mini-leg-r">
+                    <path d="M37 48 L43 63 L49 62" stroke="#14161C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </g>
+                  <!-- Mini laptop backpack -->
+                  <rect x="14" y="29" width="10" height="17" rx="3" fill="#CBD5E1" stroke="#14161C" stroke-width="3" />
+                  <!-- Blue hoodie body -->
+                  <rect x="21" y="27" width="22" height="23" rx="8" fill="#2F5BFF" stroke="#14161C" stroke-width="3.2" />
+                  <!-- Head + headphones -->
+                  <circle cx="33" cy="17" r="10" fill="#F5C396" stroke="#14161C" stroke-width="3" />
+                  <path d="M23 15 C24 7, 41 6, 43 15 C38 12, 28 12, 23 15 Z" fill="#14161C" />
+                  <path d="M22 17 C22 8, 44 8, 44 17" fill="none" stroke="#14161C" stroke-width="3" />
+                  <rect x="20" y="14" width="5" height="8" rx="2" fill="#FFD65C" stroke="#14161C" stroke-width="2" />
+                  <circle cx="37" cy="17" r="1.6" fill="#14161C" />
+                  <!-- Arms -->
+                  <g class="mini-arm-r">
+                    <path d="M39 33 L49 38" stroke="#14161C" stroke-width="4.5" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Right Gear -->
+            <div class="gear gear-right" aria-hidden="true">
+              <svg id="gear-right" class="gear-wheel" viewBox="0 0 200 200" focusable="false">
+                <g fill="#FBF7EE" stroke="#14161C" stroke-width="5" stroke-linejoin="round">
+                  <path d="M90 6 h20 l4 18 a76 76 0 0 1 18 5 l12 -14 l17 10 l-5 18 a76 76 0 0 1 13 13 l18 -5 l10 17 l-14 12 a76 76 0 0 1 5 18 l18 4 v20 l-18 4 a76 76 0 0 1 -5 18 l14 12 l-10 17 l-18 -5 a76 76 0 0 1 -13 13 l5 18 l-17 10 l-12 -14 a76 76 0 0 1 -18 5 l-4 18 h-20 l-4 -18 a76 76 0 0 1 -18 -5 l-12 14 l-17 -10 l5 -18 a76 76 0 0 1 -13 -13 l-18 5 l-10 -17 l14 -12 a76 76 0 0 1 -5 -18 l-18 -4 v-20 l18 -4 a76 76 0 0 1 5 -18 l-14 -12 l10 -17 l18 5 a76 76 0 0 1 13 -13 l-5 -18 l17 -10 l12 14 a76 76 0 0 1 18 -5 z" />
+                  <circle cx="100" cy="100" r="62" fill="#F2EBDD" />
+                  <line x1="56" y1="56" x2="144" y2="144" stroke-width="5" />
+                  <line x1="144" y1="56" x2="56" y2="144" stroke-width="5" />
+                  <circle cx="100" cy="100" r="18" fill="#FFD65C" />
+                  <circle cx="100" cy="100" r="7" fill="#14161C" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Pegged project cover cards injected by JS -->
+            <div id="belt-cards" class="belt-cards"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Work / Project Tapes -->
+    <section id="work" class="section work-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono">// SELECTED BUILDS &amp; ARCHIVE</span>
+            <h2>Work &amp; Project Tapes</h2>
+          </div>
+          <p class="section-sub">
+            Click any cartridge tape to inspect the architecture, tech stack, and links.
+          </p>
+        </div>
+
+        <div id="work-filters" class="filters" role="group" aria-label="Filter projects by category"></div>
+        <ul id="work-list" class="tape-list"></ul>
+      </div>
+    </section>
+
+    <!-- 5. Skills -->
+    <section id="skills" class="section skills-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono">// TECHNICAL TOOLKIT</span>
+            <h2>Skills &amp; Stack</h2>
+          </div>
+          <p class="section-sub">
+            Organized from database schema and backend APIs up to design systems, shaders, and CI/CD pipelines.
+          </p>
+        </div>
+
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Journey (dark) -->
+    <section id="journey" class="section dark journey-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono">// TRACK RECORD</span>
+            <h2>Awards, Leadership &amp; Education</h2>
+          </div>
+          <p class="section-sub">
+            Competitions, student team leadership, community service, and academic background.
+          </p>
+        </div>
+
+        <div id="journey-grid" class="journey-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Contact Footer + Ethernet Socket -->
+  <footer id="contact" class="section contact-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-main">
+        <span class="section-kicker mono">// GET IN TOUCH</span>
+        <h2 class="footer-title">Let&rsquo;s build something.</h2>
+        <p class="footer-sub">
+          Open to internships, part-time engineering roles, and freelance web or UI/UX projects.
+          Based in Malang, East Java, Indonesia.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:zhafil114@gmail.com">Email &mdash; zhafil114@gmail.com</a>
+          <a class="btn btn-secondary" href="https://wa.me/6287861497190" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/zhafier-ardine/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-secondary" href="https://github.com/Zhafr01" target="_blank" rel="noopener">GitHub (@Zhafr01)</a>
+          <a class="btn btn-outline" href="./assets/CV_Muhammad_Zhafier.pdf" download>Download CV (PDF)</a>
+        </div>
+
+        <p class="footer-credit mono">
+          &copy; 2026 Muhammad Zhafier Ardine Yudhistira &middot; Built with plain HTML, CSS &amp; vanilla JS.
+        </p>
+      </div>
+
+      <!-- Footer RJ45 Ethernet Socket (connects with cable rider at bottom) -->
+      <div id="eth-socket" class="eth-socket" aria-hidden="true">
+        <div class="socket-plate">
+          <div class="socket-screws">
+            <span></span><span></span>
+          </div>
+          <div class="socket-label mono">PORT 01 &middot; ETH</div>
+          <div class="socket-port">
+            <div class="socket-pins">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="socket-notch"></div>
+          </div>
+          <div class="socket-leds">
+            <span class="led led-link"></span>
+            <span id="eth-status" class="mono">waiting&hellip;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cable Rider Scroll Indicator -->
+  <div id="rig" class="rig" aria-hidden="true">
+    <div id="rig-track" class="rig-track" title="Click or drag to scroll"></div>
+    <div id="cable" class="cable">
+      <div id="cable-plug" class="cable-plug">
+        <svg viewBox="0 0 24 26" width="20" height="22" focusable="false">
+          <rect x="4" y="0" width="16" height="16" rx="2" fill="#E2E8F0" stroke="#14161C" stroke-width="2.5" />
+          <rect x="7" y="15" width="10" height="9" rx="1.5" fill="#FBF7EE" stroke="#14161C" stroke-width="2.5" />
+          <line x1="9" y1="17" x2="9" y2="22" stroke="#D97706" stroke-width="1.6" />
+          <line x1="12" y1="17" x2="12" y2="22" stroke="#D97706" stroke-width="1.6" />
+          <line x1="15" y1="17" x2="15" y2="22" stroke="#D97706" stroke-width="1.6" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="rider" class="rider idle" role="presentation">
+      <div id="rider-sway" class="rider-sway">
+        <svg class="rider-svg" viewBox="0 0 96 116" focusable="false">
+          <!-- Laptop strapped on back -->
+          <g class="laptop-pack">
+            <rect x="14" y="42" width="19" height="30" rx="4" fill="#CBD5E1" stroke="#14161C" stroke-width="3.2" />
+            <rect x="18" y="48" width="9" height="14" rx="2" fill="#9CC3FF" stroke="#14161C" stroke-width="2" />
+            <line x1="32" y1="47" x2="40" y2="51" stroke="#14161C" stroke-width="3" stroke-linecap="round" />
+            <line x1="32" y1="65" x2="40" y2="63" stroke="#14161C" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Legs -->
+          <g class="leg-l">
+            <path d="M40 76 L35 97" stroke="#14161C" stroke-width="8" stroke-linecap="round" />
+            <path d="M40 76 L35 97" stroke="#2D3343" stroke-width="4" stroke-linecap="round" />
+            <rect x="26" y="94" width="16" height="9" rx="4" fill="#FBF7EE" stroke="#14161C" stroke-width="3" />
+          </g>
+          <g class="leg-r">
+            <path d="M56 76 L62 97" stroke="#14161C" stroke-width="8" stroke-linecap="round" />
+            <path d="M56 76 L62 97" stroke="#2D3343" stroke-width="4" stroke-linecap="round" />
+            <rect x="54" y="94" width="16" height="9" rx="4" fill="#FBF7EE" stroke="#14161C" stroke-width="3" />
+          </g>
+
+          <!-- Left arm (behind/gripping cable) -->
+          <g class="arm-l">
+            <path d="M37 48 C30 34, 37 20, 48 12" fill="none" stroke="#14161C" stroke-width="8.5" stroke-linecap="round" />
+            <path d="M37 48 C30 34, 37 20, 48 12" fill="none" stroke="#2F5BFF" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="48" cy="12" r="5" fill="#F5C396" stroke="#14161C" stroke-width="2.8" />
+          </g>
+
+          <!-- Hoodie torso -->
+          <g class="torso">
+            <rect x="31" y="42" width="34" height="37" rx="12" fill="#2F5BFF" stroke="#14161C" stroke-width="3.4" />
+            <!-- Hoodie pocket & drawstring -->
+            <path d="M38 66 h20 a3 3 0 0 1 3 3 v6 h-26 v-6 a3 3 0 0 1 3 -3 z" fill="#2146D9" stroke="#14161C" stroke-width="2.2" />
+            <line x1="44" y1="45" x2="43" y2="57" stroke="#FBF7EE" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="52" y1="45" x2="53" y2="57" stroke="#FBF7EE" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+
+          <!-- Head + messy hair + headphones + glasses -->
+          <g class="head-grp">
+            <circle cx="48" cy="29" r="15" fill="#F5C396" stroke="#14161C" stroke-width="3.2" />
+            <!-- Hair -->
+            <path d="M33 27 C33 14, 63 13, 63 27 C58 21, 52 24, 48 21 C43 24, 37 21, 33 27 Z" fill="#14161C" />
+            <!-- Headphones band & cups -->
+            <path d="M31 28 C31 12, 65 12, 65 28" fill="none" stroke="#14161C" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="28" y="23" width="6.5" height="12" rx="3" fill="#FFD65C" stroke="#14161C" stroke-width="2.4" />
+            <rect x="61.5" y="23" width="6.5" height="12" rx="3" fill="#FFD65C" stroke="#14161C" stroke-width="2.4" />
+            <!-- Eyes + glasses -->
+            <rect x="38" y="27" width="8.5" height="6.5" rx="2" fill="#FBF7EE" fill-opacity="0.65" stroke="#14161C" stroke-width="2.2" />
+            <rect x="49.5" y="27" width="8.5" height="6.5" rx="2" fill="#FBF7EE" fill-opacity="0.65" stroke="#14161C" stroke-width="2.2" />
+            <line x1="46.5" y1="30" x2="49.5" y2="30" stroke="#14161C" stroke-width="2.2" />
+            <circle cx="42.5" cy="30.2" r="1.7" fill="#14161C" />
+            <circle cx="53.5" cy="30.2" r="1.7" fill="#14161C" />
+            <!-- Smile -->
+            <path d="M44 37.5 Q48 40.5 52 37.5" fill="none" stroke="#14161C" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+
+          <!-- Right arm (gripping cable lower / waves when idle) -->
+          <g class="arm-r">
+            <path d="M60 50 C68 38, 61 24, 49 20" fill="none" stroke="#14161C" stroke-width="8.5" stroke-linecap="round" />
+            <path d="M60 50 C68 38, 61 24, 49 20" fill="none" stroke="#2F5BFF" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="49" cy="20" r="5" fill="#F5C396" stroke="#14161C" stroke-width="2.8" />
+          </g>
+        </svg>
+      </div>
+      <div id="rig-tag" class="rig-tag">START</div>
+    </div>
+  </div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
