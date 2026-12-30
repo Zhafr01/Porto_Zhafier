@@ -1,4 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect x="4" y="4" width="56" height="56" rx="10" fill="#2F5BFF" stroke="#14161C" stroke-width="5"/>
-  <text x="32" y="44" text-anchor="middle" font-family="'Arial Narrow', Impact, sans-serif" font-weight="900" font-size="34" letter-spacing="-1" fill="#FBF7EE">ZH</text>
+  <defs>
+    <clipPath id="badgeClip">
+      <rect x="2" y="2" width="60" height="60" rx="10"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#9CC3FF"/>
+  <g clip-path="url(#badgeClip)">
+    <!-- Shoulders & dark navy open jacket over black tee -->
+    <path d="M8 64 C9 52, 18 48, 32 48 C46 48, 55 52, 56 64 Z" fill="#1F2437" stroke="#14161C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M23 49 L32 62 L41 49 Z" fill="#14161C"/>
+    <!-- Subtle jacket zipper lapels -->
+    <path d="M21 50 L26 62 M43 50 L38 62" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Neck -->
+    <rect x="26" y="44" width="12" height="9" rx="4" fill="#E3AA7C" stroke="#14161C" stroke-width="2.4"/>
+    <!-- Ears -->
+    <circle cx="16.5" cy="36" r="4" fill="#E3AA7C" stroke="#14161C" stroke-width="2.4"/>
+    <circle cx="47.5" cy="36" r="4" fill="#E3AA7C" stroke="#14161C" stroke-width="2.4"/>
+    <!-- Face -->
+    <ellipse cx="32" cy="35" rx="15.5" ry="16" fill="#F4C095" stroke="#14161C" stroke-width="2.8"/>
+    <!-- Soft cheek warmth -->
+    <ellipse cx="22.5" cy="38.5" rx="3" ry="1.8" fill="#E08E67" opacity="0.45"/>
+    <ellipse cx="41.5" cy="38.5" rx="3" ry="1.8" fill="#E08E67" opacity="0.45"/>
+    <!-- Voluminous wavy dark hair (matching photo.jpg) -->
+    <path d="M15 35 C12 29, 10 23, 14 18 C17 14, 22 10, 30 11 C36 9, 44 11, 49 16 C54 20, 53 27, 49 34 C48 27, 45 23, 40 22 C37 21, 33 20, 30 22 C28 24, 27 27, 26 29 C25 26, 25 23, 24 22 C20 24, 17 28, 15 35 Z" fill="#1C1A20" stroke="#14161C" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Loose forehead hair lock -->
+    <path d="M29 19 C28 23, 29 26, 31 27" fill="none" stroke="#14161C" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Subtle hair wave highlights -->
+    <path d="M18 19 C21 16, 25 15, 28 16 M37 15 C41 15, 45 17, 47 20" fill="none" stroke="#3F3B47" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Eyebrows -->
+    <path d="M21 31.2 Q25 29.8 28.5 31.8" fill="none" stroke="#14161C" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M35.5 31.8 Q39 29.8 43 31.2" fill="none" stroke="#14161C" stroke-width="2.3" stroke-linecap="round"/>
+    <!-- Eyes -->
+    <ellipse cx="25.2" cy="34.8" rx="2.2" ry="1.9" fill="#14161C"/>
+    <ellipse cx="38.8" cy="34.8" rx="2.2" ry="1.9" fill="#14161C"/>
+    <circle cx="24.5" cy="34.1" r="0.7" fill="#FBF7EE"/>
+    <circle cx="38.1" cy="34.1" r="0.7" fill="#FBF7EE"/>
+    <!-- Nose -->
+    <path d="M30 39 Q32 40.5 34 39" fill="none" stroke="#14161C" stroke-width="2" stroke-linecap="round"/>
+    <!-- Mouth -->
+    <path d="M27.2 43.2 Q32 45.2 36.8 43.2" fill="none" stroke="#14161C" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#14161C" stroke-width="4.5"/>
 </svg>
