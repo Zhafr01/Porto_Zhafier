@@ -692,7 +692,8 @@ h2 {
 
 .lanyard-strap {
   width: 34px;
-  height: 62px;
+  height: 118px;
+  padding: 18px 0 6px;
   background: repeating-linear-gradient(
     -45deg,
     var(--accent),
@@ -713,9 +714,11 @@ h2 {
   font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
   color: var(--label);
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 .lanyard-clip {
