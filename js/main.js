@@ -472,6 +472,17 @@
         openAndScrollToProject(proj.id);
       }
     });
+
+    var chips = $("#qf-chips");
+    if (chips) {
+      chips.addEventListener("click", function (ev) {
+        var chip = ev.target.closest("[data-quick]");
+        if (!chip) return;
+        input.value = chip.getAttribute("data-quick") || "";
+        sug.innerHTML = "";
+        renderAnswer();
+      });
+    }
   }
 
   function gearPath(cx, cy, teeth, rOuter, rRoot) {
@@ -512,10 +523,14 @@
     runnerEl: null,
     cards: [],
     nearViewport: true,
+    vertical: false,
     w: 0,
+    h: 0,
     r: 132,
     topPad: 22,
     padX: 56,
+    cy1: 108,
+    cy2: 364,
     L: 400,
     P: 1600,
     visibleCards: [],
@@ -582,34 +597,55 @@
     var padX = parseFloat(cs.getPropertyValue("--pad-x")) || 0;
     var w = st.beltEl.clientWidth;
     var h = st.beltEl.clientHeight;
+    var isVertical = window.innerWidth < 760;
 
-    st.w = Math.max(w, r * 2 + padX * 2 + 20);
+    st.vertical = isVertical;
     st.r = r;
     st.topPad = topPad;
     st.padX = padX;
-    st.L = Math.max(20, st.w - padX * 2 - r * 2);
-    st.P = 2 * st.L + 2 * Math.PI * r;
+    st.h = h;
 
-    // Keep generous card spacing on narrow screens while showing all 10 cards on wider viewports
-    var maxCards = st.w < 460 ? 6 : st.w < 740 ? 8 : st.cards.length;
+    var d;
+    if (isVertical) {
+      st.w = w;
+      var cx = w / 2;
+      st.cy1 = topPad + r;
+      st.cy2 = Math.max(st.cy1 + 60, h - 92 - r);
+      st.L = st.cy2 - st.cy1;
+      st.P = 2 * st.L + 2 * Math.PI * r;
+      d = [
+        "M", cx - r, st.cy1,
+        "A", r, r, 0, 0, 1, cx + r, st.cy1,
+        "L", cx + r, st.cy2,
+        "A", r, r, 0, 0, 1, cx - r, st.cy2,
+        "L", cx - r, st.cy1,
+        "Z"
+      ].join(" ");
+    } else {
+      st.w = Math.max(w, r * 2 + padX * 2 + 20);
+      st.L = Math.max(20, st.w - padX * 2 - r * 2);
+      st.P = 2 * st.L + 2 * Math.PI * r;
+      var cx1 = padX + r;
+      var cx2 = st.w - padX - r;
+      var cy = topPad + r;
+      d = [
+        "M", cx1, cy - r,
+        "L", cx2, cy - r,
+        "A", r, r, 0, 0, 1, cx2, cy + r,
+        "L", cx1, cy + r,
+        "A", r, r, 0, 0, 1, cx1, cy - r,
+        "Z"
+      ].join(" ");
+    }
+
+    // Keep generous card spacing on mobile portrait loop while showing all 10 cards on wider viewports
+    var maxCards = isVertical ? 6 : st.w < 740 ? 8 : st.cards.length;
     st.visibleCards = [];
     for (var i = 0; i < st.cards.length; i++) {
       var show = i < maxCards;
       st.cards[i].hidden = !show;
       if (show) st.visibleCards.push(st.cards[i]);
     }
-
-    var cx1 = padX + r;
-    var cx2 = st.w - padX - r;
-    var cy = topPad + r;
-    var d = [
-      "M", cx1, cy - r,
-      "L", cx2, cy - r,
-      "A", r, r, 0, 0, 1, cx2, cy + r,
-      "L", cx1, cy + r,
-      "A", r, r, 0, 0, 1, cx1, cy - r,
-      "Z"
-    ].join(" ");
 
     if (st.svgEl) {
       st.svgEl.setAttribute("viewBox", "0 0 " + st.w + " " + h);
@@ -623,12 +659,32 @@
     var r = st.r;
     var L = st.L;
     var P = st.P;
+    var halfArc = Math.PI * r;
+    var pos = ((s % P) + P) % P;
+
+    if (st.vertical) {
+      var cx = st.w / 2;
+      if (pos < L) {
+        return { x: cx + r, y: st.cy1 + pos, bottom: false };
+      }
+      pos -= L;
+      if (pos < halfArc) {
+        var b1 = pos / r;
+        return { x: cx + r * Math.cos(b1), y: st.cy2 + r * Math.sin(b1), bottom: true };
+      }
+      pos -= halfArc;
+      if (pos < L) {
+        return { x: cx - r, y: st.cy2 - pos, bottom: true };
+      }
+      pos -= L;
+      var b2 = Math.PI + pos / r;
+      return { x: cx + r * Math.cos(b2), y: st.cy1 + r * Math.sin(b2), bottom: false };
+    }
+
     var cx1 = st.padX + r;
     var cx2 = st.w - st.padX - r;
     var cy = st.topPad + r;
-    var halfArc = Math.PI * r;
 
-    var pos = ((s % P) + P) % P;
     if (pos < L) {
       return { x: cx1 + pos, y: cy - r, bottom: false };
     }
@@ -712,21 +768,24 @@
     rigState.badgeEl = $("#lanyard-badge");
 
     rigState.sections = [
-      { el: $("#start"), label: "START" },
-      { el: $("#stats"), label: "STATS" },
-      { el: $("#machine"), label: "MACHINE" },
-      { el: $("#work"), label: "WORK" },
-      { el: $("#skills"), label: "SKILLS" },
-      { el: $("#journey"), label: "JOURNEY" },
-      { el: $("#contact"), label: "CONTACT" }
+      { id: "start", dock: "start", el: $("#start"), label: "START" },
+      { id: "stats", dock: "start", el: $("#stats"), label: "STATS" },
+      { id: "machine", dock: "machine", el: $("#machine"), label: "MACHINE" },
+      { id: "work", dock: "work", el: $("#work"), label: "WORK" },
+      { id: "skills", dock: "skills", el: $("#skills"), label: "SKILLS" },
+      { id: "journey", dock: "skills", el: $("#journey"), label: "JOURNEY" },
+      { id: "contact", dock: "contact", el: $("#contact"), label: "CONTACT" }
     ].filter(function (s) { return Boolean(s.el); });
+
+    var dockItems = $$("#mobile-dock .dock-item");
 
     if (reducedMotion || !rigState.rig) return;
 
     function scrollToClientY(clientY) {
       var margin = 20;
+      var rigH = rigState.rig ? rigState.rig.clientHeight || window.innerHeight : window.innerHeight;
       var riderH = rigState.rider ? rigState.rider.offsetHeight || 96 : 96;
-      var usable = Math.max(1, window.innerHeight - riderH - margin * 2);
+      var usable = Math.max(1, rigH - riderH - margin * 2);
       var ratio = clamp((clientY - margin - riderH * 0.4) / usable, 0, 1);
       var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       window.scrollTo(0, ratio * maxScroll);
@@ -797,13 +856,13 @@
       }, 900);
     }
 
-    function currentSectionLabel() {
+    function currentSection() {
       var triggerY = window.innerHeight * 0.4;
-      var active = rigState.sections[0] ? rigState.sections[0].label : "START";
+      var active = rigState.sections[0] || { label: "START", dock: "start" };
       for (var i = 0; i < rigState.sections.length; i++) {
         var rect = rigState.sections[i].el.getBoundingClientRect();
         if (rect.top <= triggerY) {
-          active = rigState.sections[i].label;
+          active = rigState.sections[i];
         }
       }
       return active;
@@ -817,13 +876,14 @@
 
       var docH = document.documentElement.scrollHeight;
       var winH = window.innerHeight;
+      var rigH = rigState.rig ? rigState.rig.clientHeight || winH : winH;
       var maxScroll = Math.max(1, docH - winH);
       var p = clamp(scrollY / maxScroll, 0, 1);
 
       var riderH = rigState.rider ? rigState.rider.offsetHeight || 96 : 96;
       var topMargin = 14;
-      var bottomMargin = 54;
-      var travel = Math.max(20, winH - riderH - topMargin - bottomMargin);
+      var bottomMargin = window.innerWidth < 760 ? 34 : 54;
+      var travel = Math.max(20, rigH - riderH - topMargin - bottomMargin);
       var riderY = topMargin + p * travel;
 
       var landed = p > 0.985;
@@ -847,9 +907,16 @@
         rigState.ethStatus.textContent = landed ? "connected \u2713" : "waiting\u2026";
       }
 
-      // Section tag label
+      // Section tag label + mobile bottom dock active state
+      var cur = currentSection();
       if (rigState.tagEl) {
-        rigState.tagEl.textContent = landed ? "CONNECTED \u2713" : currentSectionLabel();
+        rigState.tagEl.textContent = landed ? "CONNECTED \u2713" : cur.label;
+      }
+      if (dockItems.length) {
+        var activeDock = landed ? "contact" : cur.dock;
+        dockItems.forEach(function (item) {
+          item.classList.toggle("is-active", item.getAttribute("data-sec") === activeDock);
+        });
       }
 
       // Direction states

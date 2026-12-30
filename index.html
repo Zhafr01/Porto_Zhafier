@@ -95,6 +95,14 @@
           <div id="qf-tray" class="qf-tray" aria-live="polite"></div>
           <ul id="qf-sug" class="qf-sug" aria-label="Matching projects"></ul>
 
+          <!-- Mobile quick-tap project shortcuts -->
+          <div id="qf-chips" class="qf-chips" aria-label="Quick project shortcuts">
+            <button type="button" class="qf-chip" data-quick="SKORGE">SKORGE</button>
+            <button type="button" class="qf-chip" data-quick="DRAGIT">DRAGIT</button>
+            <button type="button" class="qf-chip" data-quick="PHOTOBOOTH">PHOTOBOOTH</button>
+            <button type="button" class="qf-chip" data-quick="SOLVESPHERE">SOLVESPHERE</button>
+          </div>
+
           <p class="hero-hint">
             Not sure what to open? <a href="#machine">Watch the machine &darr;</a>
           </p>
@@ -260,6 +268,7 @@
           </p>
         </div>
 
+        <p class="mobile-swipe-hint mono" aria-hidden="true">&larr; swipe skill cards &rarr;</p>
         <div id="skills-grid" class="skills-grid"></div>
       </div>
     </section>
@@ -413,6 +422,30 @@
       <div id="rig-tag" class="rig-tag">START</div>
     </div>
   </div>
+
+  <!-- Mobile Bottom Thumb-Zone Navigation Dock -->
+  <nav id="mobile-dock" class="mobile-dock" aria-label="Mobile section navigation">
+    <a href="#start" data-sec="start" class="dock-item is-active">
+      <span class="dock-dot" aria-hidden="true"></span>
+      <span>Start</span>
+    </a>
+    <a href="#machine" data-sec="machine" class="dock-item">
+      <span class="dock-dot" aria-hidden="true"></span>
+      <span>Line</span>
+    </a>
+    <a href="#work" data-sec="work" class="dock-item">
+      <span class="dock-dot" aria-hidden="true"></span>
+      <span>Work</span>
+    </a>
+    <a href="#skills" data-sec="skills" class="dock-item">
+      <span class="dock-dot" aria-hidden="true"></span>
+      <span>Skills</span>
+    </a>
+    <a href="#contact" data-sec="contact" class="dock-item">
+      <span class="dock-dot" aria-hidden="true"></span>
+      <span>Contact</span>
+    </a>
+  </nav>
 
   <script src="./js/data.js"></script>
   <script src="./js/main.js"></script>
